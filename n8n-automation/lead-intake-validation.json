@@ -1,0 +1,80 @@
+{
+  "name": "Portfolio Demo - Lead Intake Validation",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-lead-intake",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "1a1a1a1a-1111-4111-8111-111111111111",
+      "name": "Lead Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "portfolio-lead-intake-demo"
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = $json.body ?? $json;\nconst name = String(body.name ?? '').trim().replace(/\\s+/g, ' ');\nconst email = String(body.email ?? '').trim().toLowerCase();\nconst company = String(body.company ?? '').trim();\nconst message = String(body.message ?? '').trim();\nconst errors = [];\nif (!name) errors.push('Name is required');\nif (!email || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) errors.push('A valid email address is required');\nreturn [{ json: { ok: errors.length === 0, errors, lead: { name, email, company, message } } }];"
+      },
+      "id": "2b2b2b2b-2222-4222-8222-222222222222",
+      "name": "Normalize & Validate Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [
+            { "id": "3c3c3c3c-3333-4333-8333-333333333333", "leftValue": "={{ $json.ok }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4d4d4d4d-4444-4444-8444-444444444444",
+      "name": "Valid Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, lead: $json.lead } }}",
+        "options": { "responseCode": 200 }
+      },
+      "id": "5e5e5e5e-5555-4555-8555-555555555555",
+      "name": "Return Accepted Lead",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [980, 200]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, errors: $json.errors } }}",
+        "options": { "responseCode": 400 }
+      },
+      "id": "6f6f6f6f-6666-4666-8666-666666666666",
+      "name": "Return Validation Errors",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [980, 400]
+    }
+  ],
+  "connections": {
+    "Lead Intake Webhook": { "main": [[{ "node": "Normalize & Validate Lead", "type": "main", "index": 0 }]] },
+    "Normalize & Validate Lead": { "main": [[{ "node": "Valid Lead?", "type": "main", "index": 0 }]] },
+    "Valid Lead?": { "main": [[{ "node": "Return Accepted Lead", "type": "main", "index": 0 }], [{ "node": "Return Validation Errors", "type": "main", "index": 0 }]] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "7a7a7a7a-7777-4777-8777-777777777777",
+  "meta": { "templateCredsSetupCompleted": true },
+  "tags": []
+}
