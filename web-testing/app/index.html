@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lead Desk | Pipeline Overview</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">L</span><span>Lead<span class="muted-brand">Desk</span></span></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav><a class="active" href="#overview">▦ &nbsp; Overview</a><a href="#leads">♧ &nbsp; Leads</a><a href="#activity">◷ &nbsp; Activity</a></nav>
+      <div class="sidebar-bottom"><div class="avatar">JD</div><div><strong>Jamie Davis</strong><small>Workspace admin</small></div><span class="dots">•••</span></div>
+    </aside>
+    <main class="main" id="overview">
+      <header><div><p class="eyebrow"><span id="today-label">TODAY</span></p><h1>Pipeline overview</h1><p class="subhead">A quick look at the enquiries your team is following up.</p></div><button class="primary" id="open-modal">＋ Add lead</button></header>
+      <section class="stats" aria-label="Lead summary">
+        <article class="stat"><span>Total leads</span><strong id="total-count">3</strong><small>Shown in this demo</small></article>
+        <article class="stat"><span>New</span><strong>1</strong><small>Waiting for a first reply</small></article>
+        <article class="stat"><span>In progress</span><strong>1</strong><small>Being followed up</small></article>
+        <article class="stat"><span>Qualified</span><strong>1</strong><small>Ready for the next step</small></article>
+      </section>
+      <section class="panel" id="leads">
+        <div class="panel-head"><div><h2>Recent leads</h2><p>Search the latest enquiries or add one when it comes in.</p></div><label class="search">⌕ <input id="search" type="search" placeholder="Search leads" aria-label="Search leads"></label></div>
+        <div class="table-wrap"><table><thead><tr><th>CONTACT</th><th>COMPANY</th><th>EMAIL</th><th>STATUS</th><th> </th></tr></thead><tbody id="lead-rows">
+          <tr><td><strong>Alex Morgan</strong></td><td>Northstar Labs</td><td>alex@northstar.io</td><td><span class="pill new">New</span></td><td>•••</td></tr>
+          <tr><td><strong>Priya Shah</strong></td><td>Vertex Studio</td><td>priya@vertex.co</td><td><span class="pill progress">In progress</span></td><td>•••</td></tr>
+          <tr><td><strong>Marcus Chen</strong></td><td>Brightpath</td><td>marcus@brightpath.com</td><td><span class="pill qualified">Qualified</span></td><td>•••</td></tr>
+        </tbody></table></div>
+        <p class="empty hidden" id="empty-state">No leads match your search.</p>
+      </section>
+      <footer>Lead Desk <span>·</span> Sample workspace for testing</footer>
+    </main>
+  </div>
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="close" id="close-modal" aria-label="Close dialog">×</button><p class="eyebrow">NEW OPPORTUNITY</p><h2 id="modal-title">Add a lead</h2><p class="subhead">Add the details you have so the team can follow up.</p>
+      <form id="lead-form" novalidate>
+        <label>Full name<input id="name" name="name" placeholder="e.g. Taylor Reed" required></label>
+        <label>Work email<input id="email" name="email" type="email" placeholder="taylor@company.com" required></label>
+        <label>Company<input id="company" name="company" placeholder="Company name"></label>
+        <p class="form-error hidden" id="form-error" role="alert">Please enter a name and a valid email address.</p>
+        <div class="form-actions"><button type="button" class="secondary" id="cancel">Cancel</button><button type="submit" class="primary">Save lead</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast hidden" role="status" id="toast">Lead added. It is now at the top of the list.</div>
+  <script src="app.js"></script>
+</body></html>
