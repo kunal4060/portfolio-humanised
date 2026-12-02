@@ -9,7 +9,7 @@
     <aside class="sidebar">
       <div class="brand"><span class="brand-mark">L</span><span>Lead<span class="muted-brand">Desk</span></span></div>
       <div class="workspace-label">WORKSPACE</div>
-      <nav><a class="active" href="#overview">▦ &nbsp; Overview</a><a href="#leads">♧ &nbsp; Leads</a><a href="#activity">◷ &nbsp; Activity</a></nav>
+      <nav><a class="active" href="#overview"><span class="nav-icon">▦</span><span class="nav-label">Overview</span></a><a href="#leads"><span class="nav-icon">♧</span><span class="nav-label">Leads</span></a><a href="#activity"><span class="nav-icon">◷</span><span class="nav-label">Activity</span></a></nav>
       <div class="sidebar-bottom"><div class="avatar">JD</div><div><strong>Jamie Davis</strong><small>Workspace admin</small></div><span class="dots">•••</span></div>
     </aside>
     <main class="main" id="overview">
@@ -28,6 +28,14 @@
           <tr><td><strong>Marcus Chen</strong></td><td>Brightpath</td><td>marcus@brightpath.com</td><td><span class="pill qualified">Qualified</span></td><td>•••</td></tr>
         </tbody></table></div>
         <p class="empty hidden" id="empty-state">No leads match your search.</p>
+      </section>
+      <section class="panel" id="activity">
+        <div class="panel-head"><div><h2>Recent activity</h2><p>What your team did most recently.</p></div></div>
+        <ul class="activity-list">
+          <li><span class="dot new-dot"></span><div><strong>Alex Morgan</strong> was added as a new lead from Northstar Labs</div><time>Today, 09:41</time></li>
+          <li><span class="dot progress-dot"></span><div><strong>Priya Shah</strong> moved to In progress</div><time>Yesterday, 16:20</time></li>
+          <li><span class="dot qualified-dot"></span><div><strong>Marcus Chen</strong> was marked Qualified</div><time>Yesterday, 11:05</time></li>
+        </ul>
       </section>
       <footer>Lead Desk <span>·</span> Sample workspace for testing</footer>
     </main>
