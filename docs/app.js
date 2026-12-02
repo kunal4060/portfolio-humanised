@@ -31,3 +31,4 @@ form.addEventListener('submit',e=>{
   leadCount++;total.textContent=String(leadCount);form.reset();closeModal();toast.classList.remove('hidden');
   setTimeout(()=>toast.classList.add('hidden'),2400);
 });
+document.querySelectorAll('.sidebar nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.sidebar nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');}));
